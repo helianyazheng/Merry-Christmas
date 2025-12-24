@@ -1,0 +1,368 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(180deg, #0a0e27 0%, #1a1a3e 50%, #2d1b3d 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.container {
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+h1 {
+    color: #fff;
+    font-size: 2.5em;
+    margin-bottom: 30px;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    }
+    to {
+        text-shadow: 0 0 30px rgba(255, 255, 255, 0.8), 0 0 40px rgba(255, 255, 255, 0.5);
+    }
+}
+
+.tree-container {
+    position: relative;
+    width: 400px;
+    height: 500px;
+    margin: 0 auto;
+}
+
+/* 星星 */
+.star {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 60px;
+    z-index: 5;
+    animation: twinkle 1.5s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px gold);
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        transform: translateX(-50%) scale(1) rotate(0deg);
+        opacity: 1;
+    }
+    50% {
+        transform: translateX(-50%) scale(1.2) rotate(180deg);
+        opacity: 0.8;
+    }
+}
+
+/* 圣诞树层 */
+.tree-layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 50px solid transparent;
+    border-right: 50px solid transparent;
+    border-bottom: 80px solid #0f5132;
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.3));
+}
+
+.layer-1 {
+    top: 50px;
+    width: 0;
+    height: 0;
+    border-left-width: 80px;
+    border-right-width: 80px;
+    border-bottom-width: 100px;
+    border-bottom-color: #0f5132;
+    animation: sway 3s ease-in-out infinite;
+}
+
+.layer-2 {
+    top: 120px;
+    width: 0;
+    height: 0;
+    border-left-width: 100px;
+    border-right-width: 100px;
+    border-bottom-width: 120px;
+    border-bottom-color: #198754;
+    animation: sway 3s ease-in-out infinite 0.1s;
+}
+
+.layer-3 {
+    top: 200px;
+    width: 0;
+    height: 0;
+    border-left-width: 120px;
+    border-right-width: 120px;
+    border-bottom-width: 140px;
+    border-bottom-color: #20c997;
+    animation: sway 3s ease-in-out infinite 0.2s;
+}
+
+.layer-4 {
+    top: 280px;
+    width: 0;
+    height: 0;
+    border-left-width: 140px;
+    border-right-width: 140px;
+    border-bottom-width: 160px;
+    border-bottom-color: #0f5132;
+    animation: sway 3s ease-in-out infinite 0.3s;
+}
+
+@keyframes sway {
+    0%, 100% {
+        transform: translateX(-50%) rotate(0deg);
+    }
+    25% {
+        transform: translateX(-52%) rotate(2deg);
+    }
+    75% {
+        transform: translateX(-48%) rotate(-2deg);
+    }
+}
+
+/* 装饰球 */
+.ornament {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    z-index: 6;
+    animation: bounce 2s ease-in-out infinite;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.ornament-1 {
+    top: 80px;
+    left: 45%;
+    background: radial-gradient(circle, #ff0000, #cc0000);
+}
+
+.ornament-2 {
+    top: 150px;
+    left: 55%;
+    background: radial-gradient(circle, #00ff00, #00cc00);
+    animation-delay: 0.2s;
+}
+
+.ornament-3 {
+    top: 220px;
+    left: 40%;
+    background: radial-gradient(circle, #0000ff, #0000cc);
+    animation-delay: 0.4s;
+}
+
+.ornament-4 {
+    top: 280px;
+    left: 60%;
+    background: radial-gradient(circle, #ffff00, #cccc00);
+    animation-delay: 0.6s;
+}
+
+.ornament-5 {
+    top: 100px;
+    left: 60%;
+    background: radial-gradient(circle, #ff00ff, #cc00cc);
+    animation-delay: 0.3s;
+}
+
+.ornament-6 {
+    top: 180px;
+    left: 50%;
+    background: radial-gradient(circle, #00ffff, #00cccc);
+    animation-delay: 0.5s;
+}
+
+.ornament-7 {
+    top: 250px;
+    left: 45%;
+    background: radial-gradient(circle, #ff8800, #cc6600);
+    animation-delay: 0.7s;
+}
+
+.ornament-8 {
+    top: 320px;
+    left: 55%;
+    background: radial-gradient(circle, #ff0088, #cc0066);
+    animation-delay: 0.9s;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* 树干 */
+.trunk {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 60px;
+    background: linear-gradient(180deg, #8b4513 0%, #654321 100%);
+    border-radius: 5px 5px 0 0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* 地面 */
+.ground {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.3) 100%);
+    z-index: 1;
+}
+
+/* 雪花 */
+.snowflake {
+    position: absolute;
+    color: white;
+    font-size: 20px;
+    animation: fall linear infinite;
+    opacity: 0.8;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+}
+
+.snowflake:nth-child(1) {
+    left: 10%;
+    animation-duration: 10s;
+    animation-delay: 0s;
+}
+
+.snowflake:nth-child(2) {
+    left: 20%;
+    animation-duration: 12s;
+    animation-delay: 1s;
+}
+
+.snowflake:nth-child(3) {
+    left: 30%;
+    animation-duration: 14s;
+    animation-delay: 2s;
+}
+
+.snowflake:nth-child(4) {
+    left: 40%;
+    animation-duration: 11s;
+    animation-delay: 0.5s;
+}
+
+.snowflake:nth-child(5) {
+    left: 50%;
+    animation-duration: 13s;
+    animation-delay: 1.5s;
+}
+
+.snowflake:nth-child(6) {
+    left: 60%;
+    animation-duration: 15s;
+    animation-delay: 2.5s;
+}
+
+.snowflake:nth-child(7) {
+    left: 70%;
+    animation-duration: 10s;
+    animation-delay: 0.8s;
+}
+
+.snowflake:nth-child(8) {
+    left: 80%;
+    animation-duration: 12s;
+    animation-delay: 1.8s;
+}
+
+.snowflake:nth-child(9) {
+    left: 90%;
+    animation-duration: 14s;
+    animation-delay: 3s;
+}
+
+.snowflake:nth-child(10) {
+    left: 15%;
+    animation-duration: 13s;
+    animation-delay: 1.2s;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2em;
+    }
+    
+    .tree-container {
+        width: 300px;
+        height: 400px;
+    }
+    
+    .star {
+        font-size: 40px;
+        top: -15px;
+    }
+    
+    .layer-1 {
+        border-left-width: 60px;
+        border-right-width: 60px;
+        border-bottom-width: 80px;
+        top: 40px;
+    }
+    
+    .layer-2 {
+        border-left-width: 75px;
+        border-right-width: 75px;
+        border-bottom-width: 90px;
+        top: 90px;
+    }
+    
+    .layer-3 {
+        border-left-width: 90px;
+        border-right-width: 90px;
+        border-bottom-width: 110px;
+        top: 150px;
+    }
+    
+    .layer-4 {
+        border-left-width: 105px;
+        border-right-width: 105px;
+        border-bottom-width: 120px;
+        top: 220px;
+    }
+}
+
